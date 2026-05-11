@@ -1,0 +1,27 @@
+services:
+  gateway:
+    build:
+      context: .
+    container_name: gateway-moviebee
+    env_file: .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      - auth-moviebee
+    networks:
+      - moviebee-net
+    restart: unless-stopped
+
+  auth-moviebee:
+    build:
+      context: ../auth-moviebee
+    container_name: auth-moviebee
+    env_file:
+      - ../auth-moviebee/.env
+    networks:
+      - moviebee-net
+    restart: unless-stopped
+
+networks:
+  moviebee-net:
+    driver: bridge
