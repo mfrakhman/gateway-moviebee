@@ -9,7 +9,7 @@ export class JwtMiddleware implements NestMiddleware {
 
   use(req: Request, _res: Response, next: NextFunction) {
     const authHeader = req.headers['authorization']
-    if (!authHeader) throw new UnauthorizedException('Authorization header missing')
+    if (!authHeader) return next()
 
     const token = authHeader.split(' ')[1]
     if (!token) throw new UnauthorizedException('Token missing')
@@ -20,7 +20,6 @@ export class JwtMiddleware implements NestMiddleware {
         this.config.getOrThrow<string>('JWT_SECRET'),
       ) as Record<string, any>
 
-      // Forward verified identity downstream so services know who made the request
       req.headers['x-user-id'] = payload.sub
       req.headers['x-user-email'] = payload.email
       next()

@@ -12,11 +12,11 @@ export class AppModule implements NestModule {
     // Public — no auth required
     consumer
       .apply(AuthProxyMiddleware)
-      .forRoutes({ path: 'api/auth*', method: RequestMethod.ALL })
+      .forRoutes({ path: 'api/auth/*path', method: RequestMethod.ALL })
 
     // Protected — JWT verified before forwarding
     consumer
       .apply(JwtMiddleware, MoviesProxyMiddleware)
-      .forRoutes({ path: 'api/movies*', method: RequestMethod.ALL })
+      .forRoutes({ path: 'api/movies/*path', method: RequestMethod.ALL })
   }
 }
