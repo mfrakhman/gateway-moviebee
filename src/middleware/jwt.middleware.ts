@@ -22,6 +22,8 @@ export class JwtMiddleware implements NestMiddleware {
 
       req.headers['x-user-id'] = payload.sub
       req.headers['x-user-email'] = payload.email
+      req.headers['x-user-display-name'] = payload.displayName ?? ''
+      req.headers['x-user-avatar-url'] = payload.avatarUrl ?? ''
       next()
     } catch {
       throw new UnauthorizedException('Invalid or expired token')
